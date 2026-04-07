@@ -1,0 +1,17 @@
+{
+  "class_names_safe": [
+    "Raise",
+    "sleep",
+    "whispering"
+  ],
+  "class_names_original": [
+    "Raise",
+    "sleep",
+    "whispering"
+  ],
+  "attentive_class_default": "Raise",
+  "inattentive_classes_default": [
+    "sleep",
+    "whispering"
+  ]
+}
