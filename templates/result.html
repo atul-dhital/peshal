@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Results</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            width: 100%;
+            padding: 24px 0;
+            text-align: center;
+            border-bottom: 2px solid #3b82f6;
+        }
+        .header h1 { font-size: 1.8rem; color: #60a5fa; }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .stat-card .label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .raise-val { color: #facc15; }
+        .sleep-val { color: #e879f9; }
+        .gossip-val { color: #38bdf8; }
+        .normal-val { color: #4ade80; }
+        .frames-val { color: #94a3b8; }
+
+        .video-section {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #334155;
+            margin-bottom: 24px;
+        }
+        .video-section h2 {
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+        video {
+            width: 100%;
+            border-radius: 8px;
+            background: #000;
+        }
+        .actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        a.btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.1s;
+        }
+        a.btn:hover { transform: scale(1.03); }
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-secondary { background: #475569; color: #e2e8f0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Detection Results</h1>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="value raise-val">{{ summary.raise_hand }}</div>
+                <div class="label">Raise Hand</div>
+            </div>
+            <div class="stat-card">
+                <div class="value sleep-val">{{ summary.sleep }}</div>
+                <div class="label">Sleep</div>
+            </div>
+            <div class="stat-card">
+                <div class="value gossip-val">{{ summary.gossip }}</div>
+                <div class="label">Gossip</div>
+            </div>
+            <div class="stat-card">
+                <div class="value normal-val">{{ summary.normal }}</div>
+                <div class="label">Normal</div>
+            </div>
+            <div class="stat-card">
+                <div class="value frames-val">{{ summary.total_frames }}</div>
+                <div class="label">Total Frames</div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <h2>Annotated Output Video</h2>
+            <video controls autoplay>
+                <source src="{{ url_for('serve_output', filename=video_file) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('serve_output', filename=video_file) }}" download class="btn btn-secondary">Download Video</a>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Upload Another Video</a>
+        </div>
+    </div>
+</body>
+</html>

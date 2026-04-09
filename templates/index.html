@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Behavior Detection</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            width: 100%;
+            padding: 32px 0;
+            text-align: center;
+            border-bottom: 2px solid #3b82f6;
+        }
+        .header h1 { font-size: 2rem; color: #60a5fa; }
+        .header p { color: #94a3b8; margin-top: 8px; }
+        .team { font-size: 0.85rem; color: #64748b; margin-top: 6px; }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            padding: 40px 24px;
+        }
+        .upload-card {
+            background: #1e293b;
+            border: 2px dashed #475569;
+            border-radius: 16px;
+            padding: 48px 32px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .upload-card:hover { border-color: #3b82f6; }
+        .upload-card h2 { font-size: 1.3rem; margin-bottom: 16px; }
+        .upload-card p { color: #94a3b8; margin-bottom: 24px; font-size: 0.95rem; }
+        form { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        input[type="file"] {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        button {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 14px 48px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.1s;
+        }
+        button:hover { transform: scale(1.03); }
+        button:disabled { opacity: 0.5; cursor: wait; }
+        .classes {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .class-badge {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .raise { background: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid #facc15; }
+        .sleep { background: rgba(217, 70, 239, 0.2); color: #e879f9; border: 1px solid #e879f9; }
+        .gossip { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid #38bdf8; }
+        .spinner { display: none; margin-top: 16px; color: #60a5fa; font-size: 0.95rem; }
+        .spinner.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Student Behavior Detection System</h1>
+        <p>Upload a classroom video to detect Raise Hand, Sleep, and Gossip behaviors</p>
+        <p class="team">Team: NP069688 | NP069603 | NP069611 | NP069845 | NP069617</p>
+    </div>
+
+    <div class="container">
+        <div class="upload-card">
+            <h2>Upload Classroom Video</h2>
+            <p>Supported formats: MP4, AVI, MOV, MKV</p>
+            <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                <input type="file" name="video" accept="video/*" required id="videoInput">
+                <button type="submit" id="submitBtn">Detect Behaviors</button>
+            </form>
+            <div class="spinner" id="spinner">Processing video... This may take a few minutes depending on video length.</div>
+        </div>
+
+        <div class="classes">
+            <span class="class-badge raise">Raise Hand</span>
+            <span class="class-badge sleep">Sleep</span>
+            <span class="class-badge gossip">Gossip / Whispering</span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("uploadForm").addEventListener("submit", function () {
+            document.getElementById("submitBtn").disabled = true;
+            document.getElementById("submitBtn").textContent = "Processing...";
+            document.getElementById("spinner").classList.add("active");
+        });
+    </script>
+</body>
+</html>
